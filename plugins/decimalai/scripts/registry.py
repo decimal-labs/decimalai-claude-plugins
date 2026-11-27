@@ -68,7 +68,7 @@ import time
 import unicodedata
 import urllib.parse
 
-VERSION = "0.1.3"
+VERSION = "0.1.6"
 USER_AGENT = f"decimalai-claude-plugin/{VERSION}"
 API = "https://api.decimal.ai"
 APP = "https://app.decimal.ai"

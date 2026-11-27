@@ -77,6 +77,7 @@ jobs:
         id: decimal_manifest
         env:
           DECIMALAI_MODE: manifest_only
+          PYTHONPATH: .     # `python scripts/x.py` puts scripts/ on sys.path, not the repo root
           DECIMAL_API_KEY: ${{ secrets.DECIMAL_API_KEY }}
           # Placeholders for keys your init code requires. Nothing is called:
           # manifest_only mode suppresses LLM calls.
