@@ -495,15 +495,23 @@ def trust_lines(rec: dict) -> list:
     lift = bench.get("pass_rate_delta_pts")
     lift = number(lift)
     lift_text = f"{lift:+g} pts pass rate" if lift is not None else "no measured lift"
+    # Said the way the skill's page says it. The run's own grade (`verdict`: pass, mixed, fail) is
+    # left out: "mixed" means some cases fail with the skill as well as without it, and printed
+    # beside a page that says "Never made a case worse" it read as the skill making things worse.
+    harm = ""
     if before_august(bench):
         lift_text = "tested before August 2026, when results were counted differently, so no count is shown"
-    verdict = bench.get("verdict")
+    elif bench.get("never_hurt") is True:
+        harm = ", never made a case worse"
+    elif number(bench.get("regressed_cases")):
+        broke = number(bench.get("regressed_cases"))
+        harm = f", {broke:g} case{'' if broke == 1 else 's'} broke"
     return [
         f"skill: {shown(rec.get('name'))} (url_slug {shown(rec.get('url_slug'))}, id {rec['id']})",
         f"safety: {shown(rec.get('skill_safety') or 'unknown')} (scanner: "
         f"{shown(rec.get('safety_status') or 'unknown')}, intent review: "
         f"{shown(rec.get('intent_status') or 'unknown')})",
-        f"benchmark: {shown(verdict) + ', ' if verdict else ''}{lift_text}",
+        f"benchmark: {lift_text}{harm}",
     ]
 
 
