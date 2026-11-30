@@ -1,0 +1,13 @@
+{
+  "name": "decimalai-registry",
+  "displayName": "DecimalAI Skill Discovery",
+  "description": "Find and compare agent skills using DecimalAI's published benchmark evidence, SkillScore, and safety review. Read-only discovery; no skill installation.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Decimal AI",
+    "email": "hello@decimal.ai"
+  },
+  "homepage": "https://decimal.ai",
+  "repository": "https://github.com/decimal-labs/decimalai-claude-plugins",
+  "license": "MIT"
+}

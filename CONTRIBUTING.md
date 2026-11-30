@@ -1,11 +1,21 @@
 # Contributing to decimalai-claude-plugins
 
 Thanks for your interest. This repo is a Claude Code plugin marketplace, which shapes everything
-below: there is no build step and no test runner. The deliverable is **prompt text** in
+below: there is no build step. The original plugin's deliverable is **prompt text** in
 `plugins/decimalai/commands/*.md`, the standard-library script `plugins/decimalai/scripts/registry.py`
 that search and install run, and two JSON manifests. The only way to know a prompt change works is
 to install it locally and run it. The script also runs on its own, and `DECIMALAI_PLUGIN_API_URL`
 points it at a local registry (see the README).
+
+The separate read-only directory edition lives in `plugins/decimalai-registry`.
+It is deliberately prose-only inside the submitted folder, with no executable
+scripts, tool pre-approval, network credentials, or ambient behavior. Its
+package invariants have deterministic standard-library tests:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+claude plugin validate --profile directory --strict plugins/decimalai-registry
+```
 
 ## Before you open a PR
 

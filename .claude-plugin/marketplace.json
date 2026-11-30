@@ -32,6 +32,21 @@
         "benchmarks",
         "ci"
       ]
+    },
+    {
+      "name": "decimalai-registry",
+      "source": "./plugins/decimalai-registry",
+      "displayName": "DecimalAI Skill Discovery",
+      "description": "Read-only discovery and comparison of agent skills using measured benchmark lift, SkillScore, and safety review.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Decimal AI"
+      },
+      "homepage": "https://decimal.ai",
+      "repository": "https://github.com/decimal-labs/decimalai-claude-plugins",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["skills", "benchmarks", "registry", "evaluation"]
     }
   ]
 }
