@@ -2,7 +2,7 @@
 
 A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) for [DecimalAI](https://decimal.ai) — the skills registry that ranks skills by **measured effectiveness** (verified A/B benchmark lift, live pass rates, safety scans), not download counts.
 
-This repository also contains [DecimalAI Skill Discovery](plugins/decimalai-registry/README.md), a separate, read-only plugin that searches and compares published evidence without installing or executing third-party skills. It is the edition prepared for submission to Anthropic's directory.
+This repository also contains [DecimalAI Skill Intelligence](plugins/decimalai-registry/README.md), a separate read-only plugin for discovery, benchmark comparison, recommendations, rankings, and evaluation planning, without installing or executing third-party skills. It is the edition prepared for submission to Anthropic's directory.
 
 ## Install
 

@@ -17,6 +17,26 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 claude plugin validate --profile directory --strict plugins/decimalai-registry
 ```
 
+The runtime evaluation suite lives outside the submitted plugin folder in
+`tests/directory-evals`. Run it in a temporary copy so no evaluation fixtures
+or reports become part of the directory submission. The catalog cases need
+network access; the evaluation-plan case does not fetch anything. These are
+real Claude model runs (and use the invoking account's model quota). Keep the
+report local, disable scaffolding, and use a bounded cost and one run per case:
+
+```bash
+plugin_eval_dir=$(mktemp -d)
+cp -R plugins/decimalai-registry "$plugin_eval_dir/plugin"
+cp -R tests/directory-evals "$plugin_eval_dir/plugin/evals"
+claude plugin eval "$plugin_eval_dir/plugin" --runs 1 --ablation none \
+  --allow-tools 'WebFetch(domain:api.decimal.ai)' --no-scaffold --no-publish \
+  --max-cost-usd 0.25 --trust-plugin
+```
+
+Use `--case evaluation-plan` for a planning-only smoke test without the
+WebFetch grant. The static tests verify packaging; the runtime evaluations
+judge actual responses and are required before claiming end-to-end behavior.
+
 ## Before you open a PR
 
 ```bash

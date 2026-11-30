@@ -1,8 +1,8 @@
 {
   "name": "decimalai-registry",
-  "displayName": "DecimalAI Skill Discovery",
-  "description": "Find and compare agent skills using DecimalAI's published benchmark evidence, SkillScore, and safety review. Read-only discovery; no skill installation.",
-  "version": "0.1.0",
+  "displayName": "DecimalAI Skill Intelligence",
+  "description": "Find, compare, and shortlist agent skills using published benchmark evidence, explore ranked results, and design with-versus-without skill evaluations. Read-only; no skill installation or benchmark execution.",
+  "version": "0.2.0",
   "author": {
     "name": "Decimal AI",
     "email": "hello@decimal.ai"
