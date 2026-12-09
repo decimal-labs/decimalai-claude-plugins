@@ -92,7 +92,7 @@ jobs:
           fail-on: high                  # high | medium | none
 ```
 
-   Replace `<AGENT_NAME>` (both files) with the detected or provided agent name, and `pip install -e .` with whatever installs this repo's dependencies. The `id:` on the extraction step is what makes `decimal_manifest_id` — written by `decimalai.flush_manifest_for_ci` to `$GITHUB_OUTPUT` — readable as `candidate-manifest-id` in the next step. If that wiring is left out, the Action falls back to discovering the id from `$GITHUB_OUTPUT` or `./decimal_manifest_id.txt`.
+   Replace `<AGENT_NAME>` (both files) with the detected or provided agent name, and `pip install -e .` with whatever installs this repo's dependencies. The `id:` on the extraction step is **required** so `decimal_manifest_id` — written by `decimalai.flush_manifest_for_ci` to `$GITHUB_OUTPUT` — can be passed into `candidate-manifest-id` in the next step (`$GITHUB_OUTPUT` is scoped to a single step, so the Action cannot read the earlier step's file). If `candidate-manifest-id` is omitted, the Action can only fall back to `./decimal_manifest_id.txt` on disk (or the Action step's own `$GITHUB_OUTPUT`, if populated).
 
 4. Explain the knobs briefly:
    - `fail-on`: `high` fails the check only on HIGH-RISK impacts (default); `medium` is stricter; `none` is report-only.

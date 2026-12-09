@@ -546,8 +546,8 @@ def install(argv: list, text: str) -> int:
     target = os.path.join(root, name)
 
     for path in (os.path.join(project, ".claude"), root):
-        if os.path.lexists(path) and not os.path.isdir(path):
-            raise Stop(EXISTS, f"refused: {path} is not a directory")
+        if os.path.islink(path) or (os.path.lexists(path) and not os.path.isdir(path)):
+            raise Stop(EXISTS, f"refused: {path} is a symlink or not a directory")
     entry = existing_entry(root, name) if os.path.isdir(root) else None
     if entry is not None:
         current = os.path.join(root, entry)
