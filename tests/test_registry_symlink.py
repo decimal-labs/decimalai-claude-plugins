@@ -36,3 +36,18 @@ def test_install_refuses_symlinked_parent_directory(tmp_path, monkeypatch, link_
     assert exc_info.value.code == registry.EXISTS
     assert "symlink" in str(exc_info.value).lower()
     assert list(outside.iterdir()) == []
+
+
+def test_registry_base_env_var_fallback(monkeypatch):
+    for var in ("DECIMALAI_PLUGIN_API_URL", "DECIMAL_BASE_URL", "DECIMALAI_BASE_URL"):
+        monkeypatch.delenv(var, raising=False)
+    assert registry.registry_base() == registry.API
+
+    monkeypatch.setenv("DECIMALAI_BASE_URL", "https://alt.example.com/")
+    assert registry.registry_base() == "https://alt.example.com"
+
+    monkeypatch.setenv("DECIMAL_BASE_URL", "https://shared.example.com/")
+    assert registry.registry_base() == "https://shared.example.com"
+
+    monkeypatch.setenv("DECIMALAI_PLUGIN_API_URL", "https://plugin.example.com/")
+    assert registry.registry_base() == "https://plugin.example.com"

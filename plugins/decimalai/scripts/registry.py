@@ -73,6 +73,7 @@ USER_AGENT = f"decimalai-claude-plugin/{VERSION}"
 API = "https://api.decimal.ai"
 APP = "https://app.decimal.ai"
 API_ENV = "DECIMALAI_PLUGIN_API_URL"
+API_ENV_VARS = (API_ENV, "DECIMAL_BASE_URL", "DECIMALAI_BASE_URL")
 
 #: What /decimalai:install accepts: a url_slug or a skill id (a UUID matches too).
 REF_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
@@ -126,17 +127,24 @@ def say(line: str = "") -> None:
 
 
 def registry_base() -> str:
-    raw = os.environ.get(API_ENV, "").strip()
+    env_name = API_ENV
+    raw = ""
+    for candidate in API_ENV_VARS:
+        val = os.environ.get(candidate, "").strip()
+        if val:
+            env_name = candidate
+            raw = val
+            break
     if not raw:
         return API
     parts = urllib.parse.urlsplit(raw)
     loopback = parts.hostname in ("localhost", "127.0.0.1", "::1")
     if not (parts.scheme == "https" and parts.hostname or parts.scheme == "http" and loopback) \
             or parts.path not in ("", "/") or parts.query or parts.fragment:
-        raise Stop(USAGE, f"{API_ENV} must be an https:// origin, or http:// on localhost; "
+        raise Stop(USAGE, f"{env_name} must be an https:// origin, or http:// on localhost; "
                           f"it is {shown(raw)}")
     base = raw.rstrip("/")
-    say(f"registry: {base} (from {API_ENV})")
+    say(f"registry: {base} (from {env_name})")
     return base
 
 

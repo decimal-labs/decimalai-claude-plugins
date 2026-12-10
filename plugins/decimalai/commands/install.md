@@ -72,6 +72,6 @@ DECIMALAI_ARGS
    Then say plainly that this is an unmanaged copy. Nothing records it, and installing again
    replaces it after asking. For a managed install, pinned in `.decimal/skills.lock`, updated with
    `decimalai skills update` and checked with `decimalai skills verify`, the path is
-   `pip install "decimalai>=0.15"` and then `decimalai skills add <url_slug>`. Claude Code reads
+   `pip install "decimalai>=0.29"` and then `decimalai skills add <url_slug>`. Claude Code reads
    skills from `.claude/skills/`. If `/<install_name>` is not available in this session, restart
    Claude Code.
