@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "decimalai": {
+      "type": "http",
+      "url": "https://api.decimal.ai/mcp"
+    }
+  }
+}

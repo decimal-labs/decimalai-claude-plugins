@@ -37,8 +37,8 @@
       "name": "decimalai-registry",
       "source": "./plugins/decimalai-registry",
       "displayName": "DecimalAI Skill Intelligence",
-      "description": "Find, compare, and shortlist agent skills with published benchmark evidence, explore ranked results, and design paired skill evaluations. Read-only; no installation or benchmark execution.",
-      "version": "0.2.0",
+      "description": "Find, compare, and shortlist agent skills with published benchmark evidence, explore ranked results, and design paired skill evaluations. Read-only: it shows evidence and never adds skills to a project or runs benchmarks.",
+      "version": "0.3.0",
       "author": {
         "name": "Decimal AI"
       },

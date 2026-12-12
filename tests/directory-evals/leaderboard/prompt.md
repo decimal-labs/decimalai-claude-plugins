@@ -1,7 +1,7 @@
 ---
 max_turns: 5
 timeout_seconds: 60
-allowed_tools: [Skill, WebFetch]
+allowed_tools: [Skill, mcp__plugin_decimalai-registry_decimalai__rank_skill_evidence]
 ---
 
 /decimalai-registry:leaderboard lift testing

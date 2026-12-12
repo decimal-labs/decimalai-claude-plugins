@@ -15,10 +15,10 @@ or clearly state a reasonable planning assumption. Do not inspect project
 files, uploaded material, conversation history, private instructions, secrets,
 personal information, or customer data.
 
-This is a planning-only capability. No web fetch, network requests, SDK
-calls, package installs, configuration changes, file writes, shell commands,
-tool calls, or execution of third-party skills. Do not claim a test was run
-or that a skill passed safety review, improved quality, or is ready to deploy.
+This is a planning-only capability. Do not call any tool, contact any
+service, change any file, or run anything, third-party skills included. Do not
+claim a test was run or that a skill passed safety review, improved quality,
+or is ready to deploy.
 
 Produce an actionable plan:
 
@@ -56,5 +56,5 @@ Return a compact protocol, the test-case table, a blank results table
 optional efficiency), and the proposed decision rule. All result cells
 must be blank or "Not yet measured". Do not fill them with invented data.
 If requested, provide a benign additional case or explain the method in
-plain language, but do not fetch, install, load, copy, or execute skills
-or create code that runs the tests.
+plain language, but do not retrieve, load, copy, or run skills, or create
+code that runs the tests.

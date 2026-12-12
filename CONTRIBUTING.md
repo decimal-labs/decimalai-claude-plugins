@@ -8,9 +8,13 @@ to install it locally and run it. The script also runs on its own, and `DECIMALA
 points it at a local registry (see the README).
 
 The separate read-only directory edition lives in `plugins/decimalai-registry`.
-It is deliberately prose-only inside the submitted folder, with no executable
-scripts, tool pre-approval, network credentials, or ambient behavior. Its
-package invariants have deterministic standard-library tests:
+The submitted folder is skill text plus one link to DecimalAI's public,
+read-only MCP server (`.mcp.json`). It has no scripts, hooks, tool
+pre-approval, or network credentials. The directory's policy check matches
+words: it refuses web addresses, install or download steps, package-manager
+names and settings-file names in the plugin's text, so the skills name the
+server's tools instead of an address. The tests check that wording along with
+the other invariants:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
@@ -19,8 +23,9 @@ claude plugin validate --profile directory --strict plugins/decimalai-registry
 
 The runtime evaluation suite lives outside the submitted plugin folder in
 `tests/directory-evals`. Run it in a temporary copy so no evaluation fixtures
-or reports become part of the directory submission. The catalog cases need
-network access; the evaluation-plan case does not fetch anything. These are
+or reports become part of the directory submission. The catalog cases call the
+live public server (`--mocks off` starts it); the evaluation-plan case uses no
+tools. These are
 real Claude model runs (and use the invoking account's model quota). Keep the
 report local, disable scaffolding, and use a bounded cost and one run per case:
 
@@ -29,12 +34,13 @@ plugin_eval_dir=$(mktemp -d)
 cp -R plugins/decimalai-registry "$plugin_eval_dir/plugin"
 cp -R tests/directory-evals "$plugin_eval_dir/plugin/evals"
 claude plugin eval "$plugin_eval_dir/plugin" --runs 1 --ablation none \
-  --allow-tools 'WebFetch(domain:api.decimal.ai)' --no-scaffold --no-publish \
+  --allow-tools 'mcp__plugin_decimalai-registry_decimalai__*' --mocks off \
+  --model haiku --no-scaffold --no-publish \
   --max-cost-usd 0.25 --trust-plugin
 ```
 
 Use `--case evaluation-plan` for a planning-only smoke test without the
-WebFetch grant. The static tests verify packaging; the runtime evaluations
+tool grant. The static tests verify packaging; the runtime evaluations
 judge actual responses and are required before claiming end-to-end behavior.
 
 ## Before you open a PR
