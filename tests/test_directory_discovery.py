@@ -40,6 +40,9 @@ BANNED_EVERYWHERE = {
     "install step": r"\b(?:un)?install\w*|/plugin\b|\bmarketplace\b",
     "download or shell command": r"\bdownload\w*|\b(?:ba|z)?sh\b|\bshell\b|\bcurl\b|\bwget\b|\bgit clone\b|\bsudo\b",
     "package manager": r"\bpackages?\b|\bdependenc\w+|\b(?:npm|npx|pnpm|yarn|bunx?|deno|pip|pipx|uvx?|brew|cargo)\b",
+    # 0.3.0 was refused for "package settings" in the README alone. Its command examples
+    # ("<plugin name>:search") read as a package manager's registry setting.
+    "package settings": r"\bregistry\s*[:=]|\bcredentials?\b|\brequirements?\b",
     "variable": r"\$\w|\$\{|%[A-Z_]+%",
     "settings or credentials file": r"(?<![\w/])\.(?:mcp|env|npmrc|claude|git)\b|\b(?:settings|config|plugin|hooks|package)\.(?:json|toml|ya?ml)\b",
     "agent file": r"\b(?:CLAUDE|AGENTS|SKILL)\.md\b",
@@ -74,7 +77,7 @@ class DirectoryPackageTest(unittest.TestCase):
         for text in ("https://api.decimal.ai/api", "see decimal.ai", "hello@decimal.ai",
                      "/plugin install x --marketplace y", "npm ci", "read $TOKEN",
                      "edit .mcp.json", "CLAUDE.md", "SessionStart", "&#39;", "window.top",
-                     "${user_config.name}", "[a](b c)", "use a shell", "packages"):
+                     "${user_config.name}", "/decimalai-registry:search", "registry=x", "[a](b c)", "use a shell", "packages"):
             with self.subTest(text=text):
                 self.assertTrue(policy_findings("skills/x/SKILL.md", text))
         self.assertEqual(policy_findings("README.md", "[Docs](https://docs.decimal.ai)"), [])
@@ -100,7 +103,7 @@ class DirectoryPackageTest(unittest.TestCase):
         self.assertEqual(entry["version"], manifest["version"])
         self.assertEqual(entry["source"], "./plugins/decimalai-registry")
         self.assertEqual(entry["displayName"], manifest["displayName"])
-        self.assertEqual(manifest["version"], "0.3.0")
+        self.assertEqual(manifest["version"], "0.3.1")
         self.assertEqual(manifest["displayName"], "DecimalAI Skill Intelligence")
 
     def test_icon_is_square_png(self):
@@ -115,12 +118,12 @@ class DirectoryPackageTest(unittest.TestCase):
         prose = re.sub(r"```.*?```", "", readme, flags=re.S)
         self.assertGreaterEqual(len(prose.split()), 40)
         for name in ALL_SKILLS:
-            self.assertIn(f"/decimalai-registry:{name}", readme)
+            self.assertIn(f"- **{name}** (example: *", readme)
         for expected in ("https://app.decimal.ai/privacy", "90 days", "hello@decimal.ai",
                          "No testing account", "approves no tool in advance",
-                         "contacts the\nserver when a session starts", SERVER["decimalai"]["url"],
+                         "contacts the server when a session starts", SERVER["decimalai"]["url"],
                          "evaluation planner sends nothing", "does not run tests"):
-            self.assertIn(expected, readme)
+            self.assertIn(expected, " ".join(readme.split()))
 
     def test_prompts_only_declare_user_invoked_skills(self):
         for name in ALL_SKILLS:

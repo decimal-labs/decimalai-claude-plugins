@@ -12,7 +12,8 @@ The submitted folder is skill text plus one link to DecimalAI's public,
 read-only MCP server (`.mcp.json`). It has no scripts, hooks, tool
 pre-approval, or network credentials. The directory's policy check matches
 words: it refuses web addresses, install or download steps, package-manager
-names and settings-file names in the plugin's text, so the skills name the
+names, settings-file names and `registry:` (so no namespaced command examples)
+in the plugin's text, so the skills name the
 server's tools instead of an address. The tests check that wording along with
 the other invariants:
 

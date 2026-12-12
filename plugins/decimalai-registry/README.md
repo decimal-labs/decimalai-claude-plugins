@@ -9,27 +9,27 @@ instructions, or running benchmarks.
 
 ## What you can do
 
-- **Search:** `/decimalai-registry:search unit testing` — discover relevant
-  skills with their SkillScore, measured pass-rate lift, and benchmark model
-  where available.
-- **Compare:** `/decimalai-registry:compare documentation writing` — compare
-  evidence including the number of comparable test cases, the model, observed
-  regressions, and the date of measurement.
-- **Recommend:** `/decimalai-registry:recommend unit testing` — get a
-  shortlist of relevant candidates, distinguish exact target-model evidence
-  from measurements on other models, and identify when evidence is too weak.
-  You can name a target model in your request; the skill tells Claude not to
-  send it to DecimalAI.
-- **Leaderboard:** `/decimalai-registry:leaderboard lift testing` — explore
-  the catalog's rankings by quality, positive correctness lift, or token
-  efficiency, optionally within one public category. Rows that have not passed
-  review or lack the evidence a ranking needs are left out; ranks are not
-  recomputed.
-- **Evaluation plan:** `/decimalai-registry:evaluation-plan documentation summary`
-  — design a paired baseline-versus-treatment experiment, synthetic test
-  cases, a scoring rubric, a blank results table and a proposed decision
-  rule. The plan does not run tests, access your project, or report invented
-  measurements. It uses no tools.
+Type `/`, pick one of this plugin's five skills, and add your request after its
+name.
+
+- **search** (example: *unit testing*) — discover relevant skills with their
+  SkillScore, measured pass-rate lift, and benchmark model where available.
+- **compare** (example: *documentation writing*) — compare evidence including
+  the number of comparable test cases, the model, observed regressions, and the
+  date of measurement.
+- **recommend** (example: *unit testing*) — get a shortlist of relevant
+  candidates, distinguish exact target-model evidence from measurements on
+  other models, and identify when evidence is too weak. You can name a target
+  model in your request; the skill tells Claude not to send it to DecimalAI.
+- **leaderboard** (example: *lift testing*) — explore the catalog's rankings by
+  quality, positive correctness lift, or token efficiency, optionally within
+  one public category. Rows that have not passed review or lack the evidence a
+  ranking needs are left out; ranks are not recomputed.
+- **evaluation-plan** (example: *documentation summary*) — design a paired
+  baseline-versus-treatment experiment, synthetic test cases, a scoring rubric,
+  a blank results table and a proposed decision rule. The plan does not run
+  tests, access your project, or report invented measurements. It uses no
+  tools.
 
 Only entries whose DecimalAI safety-review band is `passed` are returned.
 Passed is not a guarantee of safety or suitability. SkillScore is a composite
@@ -38,7 +38,7 @@ percentage-point change against a no-skill baseline. Missing results are
 marked, not guessed. Unlike a controlled head-to-head test, catalog entries may
 use different models or test suites.
 
-## Requirements and troubleshooting
+## What it needs, and when something goes wrong
 
 The four catalog skills use DecimalAI's public, read-only server at
 `https://api.decimal.ai/mcp`, which this plugin connects Claude to. No
@@ -46,7 +46,7 @@ DecimalAI account, key, or sign-in is required. The evaluation planner only
 uses the information you provide in the request. If the server cannot be
 reached, or you decline a tool, the skills report the problem rather than
 switch to another tool or make up results. Search with a short generic topic,
-not customer information, project files, or credentials.
+not customer information, project files, or secrets.
 
 ## Data handling and permissions
 
@@ -87,4 +87,4 @@ For assistance or security questions contact [hello@decimal.ai](mailto:hello@dec
 
 [DecimalAI](https://decimal.ai) · [Documentation](https://docs.decimal.ai) ·
 [Privacy Policy](https://app.decimal.ai/privacy) ·
-[Source repository](https://github.com/decimal-labs/decimalai-claude-plugins)
+[GitHub](https://github.com/decimal-labs/decimalai-claude-plugins)
